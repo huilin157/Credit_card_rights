@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ef" />
+    <meta name="description" content="依商家比較信用卡回饋，並規劃今日應切換的卡片方案。" />
+    <title>今天刷哪張？</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23271d17'/%3E%3Cpath d='M8 10h16v12H8z' fill='%23f6f4ef'/%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="masthead">
+        <p class="eyebrow">CARD DECISION TOOL · 2026</p>
+        <h1>今天，<br /><em>刷哪張？</em></h1>
+        <p class="intro">輸入商家，即時比較手上的卡片。也可以把今天預計消費加進清單，找出明天該生效的方案。</p>
+      </header>
+
+      <section class="search-section" aria-labelledby="search-title">
+        <div class="section-heading">
+          <span class="step">01</span>
+          <h2 id="search-title">查單筆消費</h2>
+        </div>
+        <label class="searchbox" for="merchant-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="merchant-search" autocomplete="off" placeholder="例如：全家、蝦皮、Uber Eats" />
+          <button id="clear-search" type="button" aria-label="清除搜尋">×</button>
+        </label>
+        <div id="suggestions" class="suggestions" role="listbox" aria-label="商家建議"></div>
+        <div id="comparison-empty" class="empty-state">開始輸入商家名稱，會顯示相符通路與推薦卡片。</div>
+        <div id="comparison" class="comparison" hidden aria-live="polite"></div>
+      </section>
+
+      <section class="planner-section" aria-labelledby="planner-title">
+        <div class="section-heading">
+          <span class="step">02</span>
+          <h2 id="planner-title">安排今天的刷卡</h2>
+        </div>
+        <p class="hint">把今天預計消費加入清單。系統會依總回饋，建議國泰與台新明天要用的方案。</p>
+        <form id="planner-form" class="planner-form">
+          <label><span>商家</span><input id="planner-merchant" list="merchant-list" placeholder="輸入或從上方點選" required /></label>
+          <label><span>金額</span><input id="planner-amount" inputmode="decimal" min="1" placeholder="例如 500" required /></label>
+          <button type="submit">加入</button>
+        </form>
+        <datalist id="merchant-list"></datalist>
+        <div id="basket" class="basket"><p>尚未加入消費項目。</p></div>
+        <div id="switch-advice" class="switch-advice" hidden></div>
+      </section>
+
+      <aside class="switch-note">
+        <span aria-hidden="true">!</span>
+        <p><strong>切換提醒</strong>　國泰 CUBE 與台新 Richart 的方案，請在當日 <b>23:59 前</b>切換；本工具將清單視為「明天要刷的消費」來建議方案。實際回饋仍須以各銀行活動、登錄與額度規則為準。</p>
+      </aside>
+    </main>
+    <footer>資料更新：2026-07-14 · 僅供快速比較，請以銀行公告為準</footer>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
